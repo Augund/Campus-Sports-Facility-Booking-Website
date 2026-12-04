@@ -1,0 +1,93 @@
+@charset "UTF-8";
+/* 1. 父容器：相对定位，居中对齐，隐藏溢出 */
+.carousel-container {
+    position: relative;
+    width: 100%;
+    height: 600px; /* 根据实际需要调整 */
+    display: flex;
+    margin:0 auto;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden; /* 防止倾斜的卡片把页面撑宽 */
+}
+
+/* 2. 卡片通用样式 */
+.card {
+    position: absolute;
+    width: 180px;
+    height: 400px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    /*实现放大和阴影的平滑过渡 */
+    transition: scale 0.4s cubic-bezier(0.25, 0.8, 0.25, 1),
+                box-shadow 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/*被选中的卡片位于最上层*/
+.card.active-card{
+	z-index:10;
+}
+
+/* 卡片内图片 */
+.card-img {
+    width: 100%;
+    height: 60%;
+    object-fit: cover;
+}
+
+/* 卡片内文字区域 */
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    font-size: 1.2rem;
+    color: #1a2b4c;
+    margin: 0;
+    font-weight: bold;
+}
+
+/* 3. 核心：各个卡片的位置、旋转、缩放和层级 */
+
+/* 第1张：最左侧卡片（向两边推得更远，倾斜角度更大） */
+.card-far-left {
+    z-index: 3;
+    transform: translateX(-450px) rotate(-15deg);
+    scale: 0.8;
+}
+
+/* 第2张：左侧卡片（沿用原来左侧的位移和倾斜） */
+.card-left {
+    z-index: 4;
+    transform: translateX(-220px) rotate(-8deg);
+    scale: 0.9;
+}
+
+/* 第3张：中间主卡片（最大、最靠前、不旋转） */
+.card-center {
+    z-index: 5; /* 最顶层 */
+    transform: translateX(0);
+    scale: 1.1;
+}
+
+/* 第4张：右侧卡片（沿用原来右侧的位移和倾斜） */
+.card-right {
+    z-index: 4;
+    transform: translateX(220px) rotate(8deg);
+    scale: 0.9;
+}
+
+/* 第5张：最右侧卡片（对称分布在最右边） */
+.card-far-right {
+    z-index: 3;
+    transform: translateX(450px) rotate(15deg);
+    scale: 0.8;
+}
+
+/* 5. 交互效果：鼠标悬浮时卡片回正并放大（可选） */
+.card:hover {
+    scale: 1.1;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+}
