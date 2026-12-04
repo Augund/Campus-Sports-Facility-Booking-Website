@@ -1,0 +1,16 @@
+@charset "UTF-8";
+/*Header CSS*/
+.transparent-nav{
+	background-color:rgba(255,255,255,0.1);
+
+	/*Frosted glass effect*/
+	backdrop-filter:blur(50px);
+}
+.navbar-brand{
+	margin-left:15px;
+}
+.logo{
+	height:40px;
+	width:auto;
+	object-fit:cover;
+}
