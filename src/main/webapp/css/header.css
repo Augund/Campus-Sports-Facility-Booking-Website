@@ -1,11 +1,43 @@
 @charset "UTF-8";
 /*Header CSS*/
+
+/* Hero wrapper: header + carousel share ONE background */
+.hero{
+	position:relative;
+	width:100%;
+	
+	/* Fallback tint while the image loads, keeps contrast readable */
+	background-color:#f5a623;
+}
+
+/*Add a transparent affect only at background*/
+.hero::before{
+	content:"";
+	inset:0;
+	
+	position:absolute;
+	/*background image*/
+	background-image:url("../images/background/b0.png");
+	background-size:cover;
+	background-position:center;
+	background-repeat:no-repeat;
+	
+	/*Add a transparent affect to background image*/
+	mask-image: linear-gradient(to bottom, black 50%, transparent 100%);
+	z-index:0;
+}
+
+.hero > *{
+	position:relative;
+	z-index:1;
+}
 .transparent-nav{
 	background-color:rgba(255,255,255,0.1);
 
 	/*Frosted glass effect*/
 	backdrop-filter:blur(50px);
 }
+
 .navbar-brand{
 	margin-left:15px;
 }
@@ -13,4 +45,13 @@
 	height:40px;
 	width:auto;
 	object-fit:cover;
+}
+
+.hero > .transparent-nav {
+	position: relative;
+	z-index: 100 !important;
+}
+
+.hero > .carousel-container {
+	z-index: 1;
 }

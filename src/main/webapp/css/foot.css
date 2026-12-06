@@ -1,0 +1,13 @@
+@charset "UTF-8";
+.foot{
+	backdrop-filter:blur(50px);
+}
+
+.foot-logo{
+	height:50px;
+}
+
+.txt{
+	text-decoration:none;
+	color:white;
+}

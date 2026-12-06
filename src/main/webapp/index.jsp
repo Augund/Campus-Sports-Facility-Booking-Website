@@ -4,16 +4,20 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>Insert title here</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlayOn</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 <link rel="stylesheet" href="css/carousel_card.css">
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/background.css">
+<link rel="stylesheet" href="css/foot.css">
 </head>
 <body>
+<!-- Hero: header + carousel share one background -->
+<div class="hero">
 	<!-- Header -->
-	<nav class="navbar navbar-expand-lg transparent-nav">
+	<nav class="navbar navbar-expand-lg transparent-nav" style="position:relative; z-index:1000;">
 		  <div class="container-fluid">
 		  	<img class="logo" src="images/logo/L1.png"/>
 		    
@@ -26,7 +30,7 @@
 		    <div class="collapse navbar-collapse" id="navbarSupportedContent">
 		      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3">
 		        <li class="nav-item">
-		          <a class="nav-link" href="#">Home</a>
+		          <a class="nav-link" href="index.jsp">Home</a>
 		        </li>
 		        <li class="nav-item">
 		          <a class="nav-link" href="#">Facilities</a>
@@ -36,14 +40,24 @@
 		            Book
 		          </a>
 		          <ul class="dropdown-menu">
-		            <li><a class="dropdown-item" href="#">My Bookings</a></li>
+		            <li><a class="dropdown-item" href="myBooking.jsp">My Bookings</a></li>
+		          	<li><a class="dropdown-item" href="#">Booking Policies</a></li>
 		          </ul>
 		        </li>
-		        <li class="nav-item">
-		          <a class="nav-link" href="#">Admin</a>
+		       <!-- Registration button -->
+		          <li class="nav-item dropdown">
+		          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+		            Account
+		          </a>
+		          <ul class="dropdown-menu">
+		            <li><a class="dropdown-item" href="login.jsp">Login</a></li>
+		          	<li><a class="dropdown-item" href="register.jsp">Register</a></li>
+		          </ul>
 		        </li>
+		        <!-- Registration button -->
 		      </ul>
 		  </div>
+		  </div><!-- /.container-fluid -->
 	</nav>
 	
 	<!-- Carouse -->
@@ -79,6 +93,20 @@
         <img src="images/2.jpg" alt="Badminton" class="card-img">
         <div class="card-content">
             <h3>Badminton Hall</h3>
+            <p class="slide-intro">Brief introduction</p>
+        
+            <!-- Star Rating -->
+            <div class="d-flex align-items-center gap-2">
+                <div class="rating">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star"></i> <!-- 空心星 -->
+                    <span class="score text-muted">4.0</span>
+                </div>
+                <a href="#" class="btn btn-info">Available</a>
+            </div>
         </div>
     </div>
 
@@ -88,6 +116,20 @@
         <img src="images/3.jpg" alt="Tennis" class="card-img">
         <div class="card-content">
             <h3>Facility Maintenance</h3>
+            <p class="slide-intro">Brief introduction</p>
+            
+            <!-- Star Rating -->
+            <div class="d-flex align-items-center gap-2">
+                <div class="rating">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i> <!-- 全满星 -->
+                    <span class="score text-muted">5.0</span>
+                </div>
+                <a href="#" class="btn btn-info">Available</a>
+            </div>
         </div>
     </div>
     
@@ -96,6 +138,20 @@
         <img src="images/1.jpg" alt="Swimming" class="card-img">
         <div class="card-content">
             <h3>Maumnion Hall</h3>
+            <p class="slide-intro">Brief introduction</p>
+            
+            <!-- Star Rating -->
+            <div class="d-flex align-items-center gap-2">
+                <div class="rating">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-half"></i> <!-- 半星 -->
+                    <i class="bi bi-star"></i>      <!-- 空心星 -->
+                    <span class="score text-muted">3.5</span>
+                </div>
+                <a href="#" class="btn btn-info">Available</a>
+            </div>
         </div>
     </div>
 
@@ -105,10 +161,39 @@
         <img src="images/2.jpg" alt="Football" class="card-img">
         <div class="card-content">
             <h3>Temporary Closure</h3>
+            <p class="slide-intro">Brief introduction</p>
+            
+            <!-- Star Rating -->
+            <div class="d-flex align-items-center gap-2">
+                <div class="rating">
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-fill"></i>
+                    <i class="bi bi-star-half"></i>
+                    <span class="score text-muted">4.5</span>
+                </div>
+                <a href="#" class="btn btn-info">Available</a>
+            </div>
         </div>
     </div>
 </div>
+</div>
 
+<!-- Foot -->
+<div class="container foot">
+<div class="d-flex flex-column align-items-center justify-content-center">
+	<img class="mt-2 foot-logo" src="images/logo/L1.png"/>
+	<div class="d-flex gap-2 mt-2 align-items-center" >
+		<a href="#" class="txt" >FAQ</a>
+		<div class="vr text-light"></div>
+		<a href="#" class="txt" >Contact Us</a>
+		<div class="vr text-light"></div>
+		<a href="#" class="txt" >Admin Dashboard</a>
+	</div>
+	<div class="mb-2"></div>
+</div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 <script src="js/card-active.js"></script>

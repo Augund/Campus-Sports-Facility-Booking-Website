@@ -1,0 +1,9 @@
+@charset "UTF-8";
+.register-card{
+	display:flex;
+	background-color:#fff;
+	border-radius:20px;
+	box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+	overflow:hidden;
+	
+}
