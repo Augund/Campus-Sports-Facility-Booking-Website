@@ -1,5 +1,6 @@
 @charset "UTF-8";
 /*background Image*/
 body{
-	background-color: #F66937;
+ 	min-height: 100vh;
+  	min-height: 100dvh;
 }

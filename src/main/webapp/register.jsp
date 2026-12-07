@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="css/foot.css">
 <link rel="stylesheet" href="css/register-card.css">
 </head>
-<body class="d-flex flex-column" style="min-height: 100vh;"> 
+<body class="d-flex flex-column" style="min-height: 100vh; background-image: url('images/background/b0.png');"> 
 
 	<!-- Header -->
 	<div class="hero">
@@ -29,15 +29,15 @@
 		    <!-- This button design for mobile view -->
 		    
 		    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-		      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-3">
+		      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3 fw-semibold">
 		        <li class="nav-item">
-		          <a class="nav-link" href="index.jsp">Home</a>
+		          <a class="nav-link text-white" href="index.jsp">Home</a>
 		        </li>
 		        <li class="nav-item">
-		          <a class="nav-link" href="#">Facilities</a>
+		          <a class="nav-link text-white" href="facilities.jsp">Facilities</a>
 		        </li>
 		        <li class="nav-item dropdown">
-		          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
 		            Book
 		          </a>
 		          <ul class="dropdown-menu">
@@ -47,7 +47,7 @@
 		        </li>
 		       <!-- Registration button -->
 		          <li class="nav-item dropdown">
-		          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
 		            Account
 		          </a>
 		          <ul class="dropdown-menu">
@@ -58,6 +58,14 @@
 		        <!-- Registration button -->
 		      </ul>
 		  </div>
+		  
+<!-- User account information display at header -->
+			  <div class="d-flex align-items-center gap-2">
+			  		<p class="mb-0  text-white">Welcome back, userName</p>
+			 		<img src="images/1.jpg" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+			  </div>
+<!-- User account information display at header -->	
+		  
 		  </div><!-- /.container-fluid -->
 	</nav>
 	</div>
@@ -113,7 +121,7 @@
 </div>
 
 <!-- Foot -->
-<div class="container foot mt-auto pb-3">
+<div class="container-fluid foot mt-auto pb-3">
   <div class="d-flex flex-column align-items-center justify-content-center">
     <img class="mt-2 foot-logo" src="images/logo/L1.png" style="height: 40px;"/>
     <div class="d-flex gap-2 mt-2 align-items-center">
