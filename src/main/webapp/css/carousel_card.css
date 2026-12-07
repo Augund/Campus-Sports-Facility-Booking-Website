@@ -130,6 +130,9 @@
         scroll-snap-type: x mandatory;/*adding to achieve scrolling function using finger*/
 		scrollbar-width: none;
 	}
+	.carousel-container::-webkit-scrollbar{
+		display: none;
+	}
         .carousel-container .card {
         position: relative;
         bottom: 0;

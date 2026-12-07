@@ -13,61 +13,10 @@
 <link rel="stylesheet" href="css/background.css">
 <link rel="stylesheet" href="css/foot.css">
 <link rel="stylesheet" href="css/register-card.css">
+<link rel="stylesheet" href="css/font.css">
 </head>
 <body class="d-flex flex-column" style="min-height:100vh; background-image: url('images/background/b0.png');">
-	<!-- Header -->
-	<div class="hero">
-	<nav class="navbar navbar-expand-lg transparent-nav" style="position:relative; z-index:1000;">
-		  <div class="container-fluid">
-		  	<img class="logo" src="images/logo/L1.png"/>
-		    
-		    <!-- This button design for mobile view -->
-		    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-		      <span class="navbar-toggler-icon"></span>
-		    </button>
-		    <!-- This button design for mobile view -->
-		    
-		    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-		      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3 fw-semibold">
-		        <li class="nav-item">
-		          <a class="nav-link text-white" href="index.jsp">Home</a>
-		        </li>
-		        <li class="nav-item">
-		          <a class="nav-link text-white" href="facilities.jsp">Facilities</a>
-		        </li>
-		        <li class="nav-item dropdown">
-		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
-		            Book
-		          </a>
-		          <ul class="dropdown-menu">
-		            <li><a class="dropdown-item" href="myBooking.jsp">My Bookings</a></li>
-		          	<li><a class="dropdown-item" href="#">Booking Policies</a></li>
-		          </ul>
-		        </li>
-		       <!-- Registration button -->
-		          <li class="nav-item dropdown">
-		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
-		            Account
-		          </a>
-		          <ul class="dropdown-menu">
-		            <li><a class="dropdown-item" href="login.jsp">Login</a></li>
-		          	<li><a class="dropdown-item" href="register.jsp">Register</a></li>
-		          </ul>
-		        </li>
-		        <!-- Registration button -->
-		      </ul>
-		  </div>
-		  
-<!-- User account information display at header -->
-			  <div class="d-flex align-items-center gap-2">
-			  		<p class="mb-0  text-white">Welcome back, userName</p>
-			 		<img src="images/1.jpg" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
-			  </div>
-<!-- User account information display at header -->	
-		  
-		  </div><!-- /.container-fluid -->
-	</nav>
-	</div>
+<%@ include file="/WEB-INF/inc/header.jsp" %>
 	
 <!-- Login form -->
 <div class="d-flex justify-content-center align-items-center w-100 py-4 flex-grow-1 px-3" style="background-image:url('images/background/b3.png'); background-size:cover; background-position:center;">
@@ -105,20 +54,7 @@
   </div>
 </div>
 
-<!-- Foot -->
-<div class="container-fluid foot mt-auto pb-3">
-  <div class="d-flex flex-column align-items-center justify-content-center">
-    <img class="mt-2 foot-logo" src="images/logo/L1.png" style="height: 40px;"/>
-    <div class="d-flex gap-2 mt-2 align-items-center">
-      <a href="#" class="txt text-white text-decoration-none">FAQ</a>
-      <div class="vr text-light" style="background-color: #fff; opacity: 0.5;"></div>
-      <a href="#" class="txt text-white text-decoration-none">Contact Us</a>
-      <div class="vr text-light" style="background-color: #fff; opacity: 0.5;"></div>
-      <a href="#" class="txt text-white text-decoration-none">Admin Dashboard</a>
-    </div>
-    <div class="mb-2"></div>
-  </div>
-</div>
+<%@ include file="/WEB-INF/inc/footer.jsp" %>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
 </body>
