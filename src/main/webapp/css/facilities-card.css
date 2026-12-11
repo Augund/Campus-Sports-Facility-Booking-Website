@@ -1,0 +1,33 @@
+@charset "UTF-8";
+
+/* Public facilities cards: collapsible "Facility details" area */
+.facility-details {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: 0.5rem;
+}
+
+.facility-details > summary {
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;                 /* hide the default triangle */
+}
+
+.facility-details > summary::-webkit-details-marker {
+    display: none;                    /* hide it on WebKit/Safari too */
+}
+
+/* Custom chevron that flips when the panel is open */
+.facility-details > summary::after {
+    content: "\2304";                 /* caret glyph, no icon font needed */
+    display: inline-block;
+    margin-left: 0.35rem;
+    transition: transform 0.2s ease;
+}
+
+.facility-details[open] > summary::after {
+    transform: rotate(180deg);
+}
+
+.facility-details[open] > summary {
+    margin-bottom: 0.25rem;
+}

@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/foot.css">
 <link rel="stylesheet" href="css/register-card.css">
 <link rel="stylesheet" href="css/font.css">
+<link rel="stylesheet" href="css/facilities-card.css">
 </head>
 <body class="d-flex flex-column rounded-bottom-4" style="min-height: 100vh; background-image:url('images/background/b0.png')">
 <%@ include file="/WEB-INF/inc/header.jsp" %>
@@ -63,6 +64,15 @@
 						          text-primary">
 						    Book Now
 						</a>
+						<!-- Facility details (collapsible, fills the remaining width at the bottom) -->
+						<details class="facility-details w-100 mt-3 small">
+							<summary class="text-primary user-select-none">Facility details</summary>
+							<div class="pt-2 text-muted">
+								<p class="mb-1">Capacity: ${facility.capacity()}</p>
+								<p class="mb-1"><c:out value="${facility.description()}"/></p>
+								<p class="mb-0"><strong>Rules:</strong> <c:out value="${facility.rules()}"/></p>
+							</div>
+						</details>
 					</div>
 				</div>
 			</div>
