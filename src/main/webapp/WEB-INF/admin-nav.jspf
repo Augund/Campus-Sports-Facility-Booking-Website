@@ -1,0 +1,17 @@
+<c:url var="dashboardUrl" value="/admin"/>
+<c:url var="adminFacilitiesUrl" value="/facilities-preview"/>
+<c:url var="adminCategoriesUrl" value="/categories-preview"/>
+<c:url var="adminSlotsUrl" value="/admin/slots"/>
+<c:url var="adminBookingsUrl" value="/admin/bookings"/>
+<c:url var="adminLogoutUrl" value="/admin/logout"/>
+<nav class="admin-nav" aria-label="Administrator navigation">
+    <a class="brand" href="${dashboardUrl}">Campus Sports</a>
+    <a href="${adminFacilitiesUrl}">Facilities</a>
+    <a href="${adminCategoriesUrl}">Categories</a>
+    <a href="${adminSlotsUrl}">Time Slots</a>
+    <a href="${adminBookingsUrl}">Bookings</a>
+    <form action="${adminLogoutUrl}" method="post">
+        <input type="hidden" name="csrfToken" value="${sessionScope.facilityFormToken}">
+        <button type="submit">Sign Out</button>
+    </form>
+</nav>

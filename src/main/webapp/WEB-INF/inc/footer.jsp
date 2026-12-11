@@ -7,7 +7,7 @@
       <div class="vr text-light" style="background-color: #fff; opacity: 0.5;"></div>
       <a href="#" class="txt text-white text-decoration-none">Contact Us</a>
       <div class="vr text-light" style="background-color: #fff; opacity: 0.5;"></div>
-      <a href="#" class="txt text-white text-decoration-none">Admin Dashboard</a>
+      <a href="${pageContext.request.contextPath}/admin" class="txt text-white text-decoration-none">Admin Dashboard</a>
     </div>
     <div class="mb-2"></div>
   </div>

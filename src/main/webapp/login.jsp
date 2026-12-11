@@ -31,19 +31,26 @@
     <div class="card-body p-4 p-md-5 flex-grow-1">
       <h5 class="card-title fw-bold">Sign In</h5>
             
-      <form id="loginForm">
+      <c:if test="${not empty accountError}">
+        <p class="alert alert-danger" role="alert"><c:out value="${accountError}"/></p>
+      </c:if>
+      <c:if test="${param.registered eq '1'}">
+        <p class="alert alert-success" role="status">Account created. Sign in to continue.</p>
+      </c:if>
+      <form id="loginForm" method="post" action="${pageContext.request.contextPath}/login">
+        <input type="hidden" name="csrfToken" value="${sessionScope.facilityFormToken}">
         <div class="mb-3 mt-3">
-          <label class="form-label fw-bold">Email</label>
-          <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+          <label for="email" class="form-label fw-bold">Email</label>
+          <input id="email" name="email" type="email" class="form-control form-control-lg" placeholder="Enter your email" maxlength="100" autocomplete="username" required value="<c:out value='${param.email}'/>">
           <div class="invalid-feedback">Email format is invalid</div>
         </div>
         <div class="mb-3">
-          <label class="form-label fw-bold">Password</label>
-          <input type="password" class="form-control form-control-lg" placeholder="Enter your password">
+          <label for="password" class="form-label fw-bold">Password</label>
+          <input id="password" name="password" type="password" class="form-control form-control-lg" placeholder="Enter your password" maxlength="128" autocomplete="current-password" required>
           <div class="invalid-feedback">This field is required</div>
         </div>
 
-        <button type="button" class="btn btn-warning w-100 py-3 fw-bold text-white mb-4" style="background-color: #e65c00; border: none; border-radius: 10px;">Login</button>
+        <button type="submit" class="btn btn-warning w-100 py-3 fw-bold text-white mb-4" style="background-color: #e65c00; border: none; border-radius: 10px;">Login</button>
         
         <div class="text-center">
           <span class="text-muted">Don't have an account?</span>

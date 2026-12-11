@@ -34,31 +34,35 @@
       <h5 class="card-title fw-bold">Register Table</h5>
       <p class="card-text text-muted mb-4">Feel free to register~</p>
       
-      <form id="registerForm">
+      <c:if test="${not empty accountError}">
+        <p class="alert alert-danger" role="alert"><c:out value="${accountError}"/></p>
+      </c:if>
+      <form id="registerForm" method="post" action="${pageContext.request.contextPath}/register">
+        <input type="hidden" name="csrfToken" value="${sessionScope.facilityFormToken}">
         <div class="mb-3">
-          <label class="form-label fw-bold">Full Name</label>
-          <input type="text" class="form-control form-control-lg" placeholder="Enter your full name">
+          <label for="fullName" class="form-label fw-bold">Full Name</label>
+          <input id="fullName" name="fullName" type="text" class="form-control form-control-lg" placeholder="Enter your full name" maxlength="100" autocomplete="name" required value="<c:out value='${param.fullName}'/>">
         </div>
         <div class="mb-3">
-          <label class="form-label fw-bold">Student / Staff ID</label>
-          <input type="text" class="form-control form-control-lg" placeholder="Enter your ID">
+          <label for="studentStaffId" class="form-label fw-bold">Student / Staff ID</label>
+          <input id="studentStaffId" name="studentStaffId" type="text" class="form-control form-control-lg" placeholder="Enter your ID" maxlength="30" required value="<c:out value='${param.studentStaffId}'/>">
         </div>
         <div class="mb-3">
-          <label class="form-label fw-bold">Email</label>
-          <input type="email" class="form-control form-control-lg" placeholder="Enter your email">
+          <label for="email" class="form-label fw-bold">Email</label>
+          <input id="email" name="email" type="email" class="form-control form-control-lg" placeholder="Enter your email" maxlength="100" autocomplete="username" required value="<c:out value='${param.email}'/>">
           <div class="invalid-feedback">Email format is invalid</div>
         </div>
         <div class="mb-3">
-          <label class="form-label fw-bold">Password</label>
-          <input type="password" class="form-control form-control-lg" placeholder="Enter your password">
+          <label for="password" class="form-label fw-bold">Password</label>
+          <input id="password" name="password" type="password" class="form-control form-control-lg" placeholder="Enter your password" minlength="8" maxlength="128" autocomplete="new-password" required>
           <div class="invalid-feedback">This field is required</div>
         </div>
         <div class="mb-4">
-          <label class="form-label fw-bold">Phone Number</label>
-          <input type="text" class="form-control form-control-lg" placeholder="Enter your phone number">
+          <label for="phone" class="form-label fw-bold">Phone Number</label>
+          <input id="phone" name="phone" type="tel" class="form-control form-control-lg" placeholder="Enter your phone number" maxlength="20" autocomplete="tel" required value="<c:out value='${param.phone}'/>">
         </div>
 
-        <button type="button" class="btn btn-warning w-100 py-3 fw-bold text-white mb-4" style="background-color: #e65c00; border: none; border-radius: 10px;">Register</button>
+        <button type="submit" class="btn btn-warning w-100 py-3 fw-bold text-white mb-4" style="background-color: #e65c00; border: none; border-radius: 10px;">Register</button>
         
         <div class="text-center">
           <span class="text-muted">Already have an account?</span>

@@ -1,3 +1,4 @@
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
 	<!-- Header -->
 	<div class="hero">
 	<nav class="navbar navbar-expand-lg transparent-nav" style="position:relative; z-index:1000;">
@@ -32,21 +33,33 @@
 		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
 		            Account
 		          </a>
-		          <ul class="dropdown-menu">
-		            <li><a class="dropdown-item" href="login.jsp">Login</a></li>
-		          	<li><a class="dropdown-item" href="register.jsp">Register</a></li>
-		          </ul>
+              <ul class="dropdown-menu">
+                <c:choose>
+                  <c:when test="${not empty sessionScope.userId}">
+                    <c:if test="${sessionScope.role eq 'ADMIN'}">
+                      <li><a class="dropdown-item" href="${pageContext.request.contextPath}/admin">Admin Dashboard</a></li>
+                    </c:if>
+                    <li>
+                      <form method="post" action="${pageContext.request.contextPath}/logout">
+                        <input type="hidden" name="csrfToken" value="${sessionScope.facilityFormToken}">
+                        <button type="submit" class="dropdown-item">Sign Out</button>
+                      </form>
+                    </li>
+                  </c:when>
+                  <c:otherwise>
+                    <li><a class="dropdown-item" href="login.jsp">Login</a></li>
+                    <li><a class="dropdown-item" href="register.jsp">Register</a></li>
+                  </c:otherwise>
+                </c:choose>
+              </ul>
 		        </li>
 		        <!-- Registration button -->
 		      </ul>
 		  </div>
 		  
-<!-- User account information display at header -->
-			  <div class="d-flex align-items-center gap-2">
-			  		<p class="mb-0  text-white fredoka">Welcome back, userName</p>
-			 		<img src="images/1.jpg" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
-			  </div>
-<!-- User account information display at header -->	
+          <c:if test="${not empty sessionScope.fullName}">
+            <p class="mb-0 text-white fredoka">Welcome back, <c:out value="${sessionScope.fullName}"/></p>
+          </c:if>
 		  
 		  </div><!-- /.container-fluid -->
 	</nav>

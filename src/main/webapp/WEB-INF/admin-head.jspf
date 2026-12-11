@@ -1,0 +1,2 @@
+<c:url var="adminStyles" value="/assets/admin.css"/>
+<link rel="stylesheet" href="${adminStyles}">
