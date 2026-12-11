@@ -29,10 +29,14 @@
 <div class="carousel-container">
     <!-- 第1张：最左侧卡片 -->
     <div class="card card-far-left">
-        <img src="images/1.jpg" alt="Basketball" class="card-img">
+	    <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 m-2">
+	        <i class="bi bi-fire me-1"></i>Hot
+	    </span>
+        <img src="images/facilities/Gym.jpg" class="card-img">
+
         <div class="card-content">
-            <h3>Basketball Court</h3>
-            <p class="slide-intro">Brief introduction</p>
+            <h3>Gym</h3>
+            <p class="slide-intro">Brief intro</p>
         
         <!-- Star Rating -->
         <!-- Boostrp and sustomization -->
@@ -55,9 +59,12 @@
 
     <!-- 第2张：左侧卡片 -->
     <div class="card card-left">
-        <img src="images/2.jpg" alt="Badminton" class="card-img">
+	    <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 m-2">
+	        <i class="bi bi-fire me-1"></i>Hot
+	    </span>
+        <img src="images/facilities/Badminton_Court_B.jpg" class="card-img">
         <div class="card-content">
-            <h3>Badminton Hall</h3>
+            <h3>Badminton Court B</h3>
             <p class="slide-intro">Brief introduction</p>
         
             <!-- Star Rating -->
@@ -77,10 +84,12 @@
 
     <!-- 第3张：中间主卡片（最大） -->
     <div class="card card-center">
-        <span class="badge hot">Hot</span>
-        <img src="images/3.jpg" alt="Tennis" class="card-img">
+	    <span class="badge rounded-pill text-bg-warning position-absolute top-0 end-0 m-2">
+	        <i class="bi bi-fire me-1"></i>Maintenance
+	    </span>
+        <img src="images/facilities/Swimming_Pool.jpg" class="card-img h-100 ">
         <div class="card-content">
-            <h3>Facility Maintenance</h3>
+            <h3>Swimming Pool</h3>
             <p class="slide-intro">Brief introduction</p>
             
             <!-- Star Rating -->
@@ -100,9 +109,12 @@
     
     <!-- 第4张：右侧卡片 -->
     <div class="card card-right">
-        <img src="images/1.jpg" alt="Swimming" class="card-img">
+	    <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 m-2">
+	        <i class="bi bi-fire me-1"></i>Hot
+	    </span>
+        <img src="images/facilities/Tennis_Court.jpg" class="card-img">
         <div class="card-content">
-            <h3>Maumnion Hall</h3>
+            <h3>Tennis Court</h3>
             <p class="slide-intro">Brief introduction</p>
             
             <!-- Star Rating -->
@@ -122,10 +134,12 @@
 
     <!-- 第5张：最右侧卡片 -->
     <div class="card card-far-right">
-        <span class="badge event">Event</span>
-        <img src="images/2.jpg" alt="Football" class="card-img">
+	    <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 m-2">
+	        <i class="bi bi-fire me-1"></i>Hot
+	    </span>
+        <img src="images/facilities/Basketball_Court.jpg" class="card-img">
         <div class="card-content">
-            <h3>Temporary Closure</h3>
+            <h3>Basketball Court</h3>
             <p class="slide-intro">Brief introduction</p>
             
             <!-- Star Rating -->

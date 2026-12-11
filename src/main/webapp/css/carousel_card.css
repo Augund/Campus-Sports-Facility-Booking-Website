@@ -45,6 +45,10 @@
     width: 100%;
     height: 60%;
     object-fit: cover;
+    height: 240px;
+    flex-grow: 0;
+    flex-shrink: 0;
+    display: block;
 }
 
 /* Card text content area */

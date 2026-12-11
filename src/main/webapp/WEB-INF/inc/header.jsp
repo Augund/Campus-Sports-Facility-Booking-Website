@@ -22,7 +22,7 @@
 		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
 		            Book
 		          </a>
-		          <ul class="dropdown-menu">
+		          <ul class="dropdown-menu shadow">
 		            <li><a class="dropdown-item" href="myBooking.jsp">My Bookings</a></li>
 		          	<li><a class="dropdown-item" href="#">Booking Policies</a></li>
 		          </ul>

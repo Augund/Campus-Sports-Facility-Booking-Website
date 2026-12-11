@@ -2,20 +2,20 @@
   "session_id": "",
   "started": "",
   "files_read": {
-    "src/main/webapp/css/carousel_card.css": {
-      "count": 2,
+    "src/main/webapp/WEB-INF/inc/header.jsp": {
+      "count": 1,
       "tokens": 0,
-      "first_read": "2026-12-07T14:36:32.724Z"
-    },
-    "src/main/webapp/css/background.css": {
-      "count": 4,
-      "tokens": 0,
-      "first_read": "2026-12-07T14:36:34.201Z"
+      "first_read": "2026-12-08T16:04:23.078Z"
     },
     "src/main/webapp/css/font.css": {
       "count": 1,
       "tokens": 0,
-      "first_read": "2026-12-07T14:52:13.717Z"
+      "first_read": "2026-12-08T16:04:29.806Z"
+    },
+    "src/main/webapp/css/background.css": {
+      "count": 1,
+      "tokens": 0,
+      "first_read": "2026-12-08T16:04:35.868Z"
     }
   },
   "files_written": [
@@ -32,7 +32,7 @@
     "src/main/webapp/css/background.css": 2
   },
   "anatomy_hits": 0,
-  "anatomy_misses": 3,
+  "anatomy_misses": 6,
   "repeated_reads_warned": 4,
   "cerebrum_warnings": 0
 }
