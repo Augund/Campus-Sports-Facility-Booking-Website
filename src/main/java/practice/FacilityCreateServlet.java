@@ -122,14 +122,35 @@ public class FacilityCreateServlet extends HttpServlet {
             }
         }
 
+        FacilityImages images = new FacilityImages(getServletContext());
+        String image = field(request, "imageUrl");
+        if (!image.isEmpty() && !images.choices().containsKey(image)) {
+            showForm(request, response, facilityId, "Choose an image from the facility library.");
+            return;
+        }
         boolean saved;
         try (Connection connection = CampusDatabase.openConnection()) {
-            if (facilityId > 0) {
-                saved = facilityDao.update(connection, facilityId, categoryId, name, location,
-                    capacity, description, rules, hourlyRate);
-            } else {
-                saved = facilityDao.insert(connection, categoryId, name, location, capacity,
-                    description, rules, openingTime, closingTime, hourlyRate);
+            connection.setAutoCommit(false);
+            try {
+                if (image.isEmpty() && facilityId > 0) {
+                    image = images.forEdit(connection, facilityId, name);
+                }
+                if (facilityId > 0) {
+                    saved = facilityDao.update(connection, facilityId, categoryId, name, location,
+                        capacity, description, rules, hourlyRate);
+                } else {
+                    saved = facilityDao.insert(connection, categoryId, name, location, capacity,
+                        description, rules, openingTime, closingTime, hourlyRate);
+                }
+                if (saved) {
+                    images.save(connection, facilityId, image.isEmpty() ? FacilityImages.DEFAULT : image);
+                    connection.commit();
+                } else {
+                    connection.rollback();
+                }
+            } catch (SQLException e) {
+                connection.rollback();
+                throw e;
             }
         } catch (SQLException e) {
             throw new ServletException("Failed to save the facility.", e);
@@ -160,6 +181,8 @@ public class FacilityCreateServlet extends HttpServlet {
 
     private void showForm(HttpServletRequest request, HttpServletResponse response, int facilityId,
                           String error) throws IOException, ServletException {
+        FacilityImages images = new FacilityImages(getServletContext());
+        String selected = FacilityImages.DEFAULT;
         try (Connection connection = CampusDatabase.openConnection()) {
             if (facilityId > 0) {
                 Map<String, String> values = facilityDao.findForEdit(connection, facilityId);
@@ -167,6 +190,7 @@ public class FacilityCreateServlet extends HttpServlet {
                     response.sendError(HttpServletResponse.SC_NOT_FOUND, "Facility not found.");
                     return;
                 }
+                selected = images.forEdit(connection, facilityId, values.get("name"));
                 request.setAttribute("formValues", values);
             }
             request.setAttribute("categories", facilityDao.findCategories(connection));
@@ -174,6 +198,9 @@ public class FacilityCreateServlet extends HttpServlet {
             throw new ServletException("Failed to load the facility form.", e);
         }
 
+        String submitted = field(request, "imageUrl");
+        request.setAttribute("imageChoices", images.choices());
+        request.setAttribute("selectedImage", images.choices().containsKey(submitted) ? submitted : selected);
         request.setAttribute("facilityId", facilityId);
         request.setAttribute("error", error);
         if (error != null) {

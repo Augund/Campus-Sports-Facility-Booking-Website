@@ -18,7 +18,7 @@ import jakarta.servlet.http.HttpSession;
 
 @WebServlet("/admin/slots")
 public final class SlotAdminServlet extends HttpServlet {
-    private static final Set<String> SLOT_ACTIONS = Set.of("generate", "add", "move", "delete", "block", "open");
+    private static final Set<String> SLOT_ACTIONS = Set.of("generate", "week", "add", "move", "delete", "block", "open");
     private static final Set<String> FACILITY_STATUSES = Set.of("ACTIVE", "MAINTENANCE", "INACTIVE");
     private final SlotDao dao = new SlotDao();
 
@@ -72,7 +72,9 @@ public final class SlotAdminServlet extends HttpServlet {
                 || (changeStatus && (status == null || !FACILITY_STATUSES.contains(status)))
                 || (!changeStatus && !SLOT_ACTIONS.contains(action))
                 || (("add".equals(action) || "move".equals(action)) && start == null)
-                || (!changeStatus && !"add".equals(action) && !"generate".equals(action) && slotId == 0)) {
+                || ("week".equals(action) && (date.isBefore(LocalDate.now(SlotDao.CAMPUS_ZONE))
+                    || date.isAfter(LocalDate.of(9999, 12, 25))))
+                || (Set.of("move", "delete", "block", "open").contains(action) && slotId == 0)) {
             response.sendError(HttpServletResponse.SC_BAD_REQUEST, "Invalid time slot request.");
             return;
         }

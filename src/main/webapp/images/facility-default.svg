@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400">
+  <title>Campus sports court</title>
+  <rect width="640" height="400" fill="#17496b"/>
+  <g transform="translate(320 200) rotate(-14)">
+    <rect x="-225" y="-125" width="450" height="250" rx="4" fill="#13867c" stroke="#def6ed" stroke-width="5"/>
+    <path d="M0 -125V125 M-225 -65H-145V65H-225 M225 -65H145V65H225" fill="none" stroke="#def6ed" stroke-width="5"/>
+    <circle r="53" fill="none" stroke="#def6ed" stroke-width="5"/>
+    <circle cx="49" cy="19" r="23" fill="#ffaf48"/>
+  </g>
+</svg>

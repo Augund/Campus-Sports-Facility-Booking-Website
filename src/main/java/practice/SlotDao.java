@@ -68,6 +68,16 @@ public final class SlotDao {
                 message = "Facility not found.";
             } else {
                 message = switch (action) {
+                    case "week" -> {
+                        if (!"ACTIVE".equals(facility.status())) {
+                            yield "Activate the facility before generating a week of slots.";
+                        }
+                        for (int day = 0; day < 7; day++) {
+                            addSlots(connection, facility, date.plusDays(day), null);
+                        }
+                        yield "Slots checked from " + date + " through " + date.plusDays(6)
+                            + ". Existing reservations and blocked slots were preserved.";
+                    }
                     case "generate" -> addSlots(connection, facility, date, null);
                     case "add" -> addSlots(connection, facility, date, start);
                     case "move", "delete", "block", "open" ->
@@ -97,8 +107,26 @@ public final class SlotDao {
                 statement.setInt(2, facilityId);
                 statement.executeUpdate();
             }
+            int pending = 0;
+            if (!"ACTIVE".equals(status)) {
+                try (var query = connection.prepareStatement("""
+                        SELECT COUNT(DISTINCT b.booking_id) FROM bookings b
+                        JOIN time_slots s ON s.reserved_booking_id = b.booking_id
+                        WHERE b.facility_id = ? AND b.status = 'CONFIRMED'
+                          AND TIMESTAMP(s.slot_date, s.end_time) > ?
+                        """)) {
+                    query.setInt(1, facilityId);
+                    query.setObject(2, LocalDateTime.now(CAMPUS_ZONE));
+                    try (var rows = query.executeQuery()) {
+                        rows.next();
+                        pending = rows.getInt(1);
+                    }
+                }
+            }
             connection.commit();
-            return "Facility status updated. Existing bookings retain their current status.";
+            return pending == 0 ? "Facility status updated. Existing bookings retain their current status."
+                : "Facility status updated. Review " + pending
+                    + " upcoming or ongoing confirmed booking(s) in Bookings. None were cancelled.";
         } catch (SQLException e) {
             connection.rollback();
             throw e;

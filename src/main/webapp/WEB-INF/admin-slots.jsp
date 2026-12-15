@@ -62,7 +62,11 @@
                             </select>
                             <button type="submit" name="action" value="add">Add Slot</button>
                             <button type="submit" name="action" value="generate">Generate Day</button>
+                            <c:if test="${selected.status() eq 'ACTIVE'}">
+                                <button type="submit" name="action" value="week">Generate 7 Days</button>
+                            </c:if>
                         </form>
+                        <p>Generation fills missing future hours from the selected date. Reserved and blocked slots stay unchanged. Deleted hours can be generated again.</p>
                     </section>
                 </c:if>
                 <h2>Daily Slots</h2>

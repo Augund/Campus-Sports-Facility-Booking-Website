@@ -118,7 +118,15 @@ CREATE TABLE reviews (
  FOREIGN KEY (facility_id) REFERENCES facilities(facility_id)
 ) ENGINE=InnoDB;
 
--- Fictional demonstration data. Run once after schema.sql, on a fresh database.
+-- Read-only availability for browsing. Recheck under lock when booking.
+CREATE SQL SECURITY INVOKER VIEW available_facility_slots AS
+SELECT s.slot_id, s.facility_id, f.facility_name, s.slot_date, s.start_time, s.end_time, f.hourly_rate
+FROM time_slots s JOIN facilities f ON f.facility_id = s.facility_id
+WHERE f.status = 'ACTIVE' AND s.status = 'OPEN' AND s.reserved_booking_id IS NULL
+  AND s.start_time >= f.opening_time AND s.end_time <= f.closing_time
+  AND TIMESTAMP(s.slot_date, s.start_time) > UTC_TIMESTAMP() + INTERVAL 8 HOUR;
+
+-- Fictional demonstration data for a fresh database.
 USE campus_sports;
 SET time_zone = '+08:00';
 START TRANSACTION;
@@ -138,7 +146,7 @@ INSERT INTO facilities (facility_id,category_id,facility_name,location,capacity,
 INSERT INTO equipment (equipment_id,facility_id,equipment_name,rental_price,description) VALUES
 (1,1,'Badminton Racket',5,'Per item per order'),(2,1,'Shuttlecock',3,'Per item per order'),(3,2,'Badminton Racket',5,'Per item per order'),(4,3,'Basketball',5,'Per item per order'),(5,4,'Tennis Racket',8,'Per item per order'),(6,5,'Football',5,'Per item per order');
 INSERT INTO reviews (user_id,facility_id,rating,comment) VALUES (2,1,5,'Demo review: clean court.'),(2,3,4,'Demo review: good space.');
--- Seed seven future days of hourly slots. B will implement on-demand generation.
+-- Seed seven future days of hourly slots. Use Generate 7 Days in Time Slots to extend the schedule.
 INSERT INTO time_slots(facility_id,slot_date,start_time,end_time)
 WITH RECURSIVE days(n) AS (SELECT 1 UNION ALL SELECT n+1 FROM days WHERE n<7),
 hours(n) AS (SELECT 0 UNION ALL SELECT n+1 FROM hours WHERE n<22)

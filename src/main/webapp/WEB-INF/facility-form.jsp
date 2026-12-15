@@ -32,6 +32,22 @@
                    value="<c:out value='${fields.name}'/>">
         </p>
         <p>
+            <label for="imageUrl">Facility Image</label>
+            <select id="imageUrl" name="imageUrl" required>
+                <c:forEach var="image" items="${imageChoices}">
+                    <option value="${image.key}" ${selectedImage eq image.key ? 'selected' : ''}><c:out value="${image.value}"/></option>
+                </c:forEach>
+            </select>
+        </p>
+        <img id="imagePreview" src="${pageContext.request.contextPath}/${selectedImage}"
+             width="240" height="144" style="object-fit:cover;max-width:100%;border-radius:8px" alt="Selected facility preview">
+        <script>
+            const imageChoice = document.getElementById("imageUrl");
+            imageChoice.addEventListener("change", () => {
+                document.getElementById("imagePreview").src = "${pageContext.request.contextPath}/" + imageChoice.value;
+            });
+        </script>
+        <p>
             <label for="categoryId">Category</label>
             <select id="categoryId" name="categoryId" required>
                 <option value="">Select a category</option>
