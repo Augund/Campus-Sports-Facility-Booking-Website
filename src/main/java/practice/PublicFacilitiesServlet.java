@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
-@WebServlet("/facilities.jsp")
+@WebServlet("/Facilities")
 public final class PublicFacilitiesServlet extends HttpServlet {
     private final FacilityDao dao = new FacilityDao();
 

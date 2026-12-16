@@ -29,4 +29,24 @@
   	<url-pattern>/Home</url-pattern>
   </servlet-mapping>
   
+    <!-- login -->
+  <servlet>
+  	<servlet-name>Login</servlet-name>
+  	<jsp-file>/login.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+  	<servlet-name>Login</servlet-name>
+  	<url-pattern>/Login</url-pattern>
+  </servlet-mapping>
+  
+      <!-- register-->
+  <servlet>
+  	<servlet-name>Register</servlet-name>
+  	<jsp-file>/register.jsp</jsp-file>
+  </servlet>
+  <servlet-mapping>
+  	<servlet-name>Register</servlet-name>
+  	<url-pattern>/Register</url-pattern>
+  </servlet-mapping>
+  
 </web-app>

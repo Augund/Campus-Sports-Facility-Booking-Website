@@ -17,7 +17,7 @@
 		          <a class="nav-link text-white" href="${pageContext.request.contextPath}/Home">Home</a>
 		        </li>
 		        <li class="nav-item">
-		          <a class="nav-link text-white" href="facilities.jsp">Facilities</a>
+		          <a class="nav-link text-white" href="Facilities">Facilities</a>
 		        </li>
 		        <li class="nav-item dropdown">
 		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
@@ -47,8 +47,8 @@
 		                    </li>
 		                  </c:when>
 		                  <c:otherwise>
-		                    <li><a class="dropdown-item" href="login.jsp">Login</a></li>
-		                    <li><a class="dropdown-item" href="register.jsp">Register</a></li>
+		                    <li><a class="dropdown-item" href="Login">Login</a></li>
+		                    <li><a class="dropdown-item" href="Register">Register</a></li>
 		                  </c:otherwise>
 		                </c:choose>
 		              </ul>
