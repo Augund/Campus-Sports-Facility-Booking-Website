@@ -1,0 +1,14 @@
+@charset "UTF-8";
+
+ /* Remove the light blue background and blue text when expanded */ 
+  .accordion-button:not(.collapsed) {
+    background-color: rgba(115, 115, 115, 0.1);
+    color: #212529;
+    box-shadow: none;
+  }
+
+/* Remove the blue outline/shadow when clicked */
+  .accordion-button:focus {
+    box-shadow: none;
+    border-color: transparent;
+  }

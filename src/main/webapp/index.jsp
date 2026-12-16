@@ -87,7 +87,7 @@
 	    <span class="badge rounded-pill text-bg-warning position-absolute top-0 end-0 m-2">
 	        <i class="bi bi-fire me-1"></i>Maintenance
 	    </span>
-        <img src="images/facilities/Swimming_Pool.jpg" class="card-img h-100 ">
+        <img src="images/facilities/Swimming_Pool.jpg" class="card-img">
         <div class="card-content">
             <h3>Swimming Pool</h3>
             <p class="slide-intro">Brief introduction</p>

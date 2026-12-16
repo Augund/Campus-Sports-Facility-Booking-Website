@@ -14,7 +14,7 @@
 		    <div class="collapse navbar-collapse fredoka fs-5" id="navbarSupportedContent">
 		      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-3 fw-semibold">
 		        <li class="nav-item">
-		          <a class="nav-link text-white" href="index.jsp">Home</a>
+		          <a class="nav-link text-white" href="${pageContext.request.contextPath}/Home">Home</a>
 		        </li>
 		        <li class="nav-item">
 		          <a class="nav-link text-white" href="facilities.jsp">Facilities</a>
@@ -23,8 +23,8 @@
 		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
 		            Book
 		          </a>
-		          <ul class="dropdown-menu shadow">
-		            <li><a class="dropdown-item" href="myBooking.jsp">My Bookings</a></li>
+		          <ul class="dropdown-menu shadow transparent-nav z-">
+		            <li><a class="dropdown-item" href="#">My Bookings</a></li>
 		          	<li><a class="dropdown-item" href="#">Booking Policies</a></li>
 		          </ul>
 		        </li>
@@ -33,32 +33,33 @@
 		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
 		            Account
 		          </a>
-              <ul class="dropdown-menu">
-                <c:choose>
-                  <c:when test="${not empty sessionScope.userId}">
-                    <c:if test="${sessionScope.role eq 'ADMIN'}">
-                      <li><a class="dropdown-item" href="${pageContext.request.contextPath}/admin">Admin Dashboard</a></li>
-                    </c:if>
-                    <li>
-                      <form method="post" action="${pageContext.request.contextPath}/logout">
-                        <input type="hidden" name="csrfToken" value="${sessionScope.facilityFormToken}">
-                        <button type="submit" class="dropdown-item">Sign Out</button>
-                      </form>
-                    </li>
-                  </c:when>
-                  <c:otherwise>
-                    <li><a class="dropdown-item" href="login.jsp">Login</a></li>
-                    <li><a class="dropdown-item" href="register.jsp">Register</a></li>
-                  </c:otherwise>
-                </c:choose>
-              </ul>
+		              <ul class="dropdown-menu shadow transparent-nav z-10">
+		                <c:choose>
+		                  <c:when test="${not empty sessionScope.userId}">
+		                    <c:if test="${sessionScope.role eq 'ADMIN'}">
+		                      <li><a class="dropdown-item" href="${pageContext.request.contextPath}/admin">Admin Dashboard</a></li>
+		                    </c:if>
+		                    <li>
+		                      <form method="post" action="${pageContext.request.contextPath}/logout">
+		                        <input type="hidden" name="csrfToken" value="${sessionScope.facilityFormToken}">
+		                        <button type="submit" class="dropdown-item">Sign Out</button>
+		                      </form>
+		                    </li>
+		                  </c:when>
+		                  <c:otherwise>
+		                    <li><a class="dropdown-item" href="login.jsp">Login</a></li>
+		                    <li><a class="dropdown-item" href="register.jsp">Register</a></li>
+		                  </c:otherwise>
+		                </c:choose>
+		              </ul>
 		        </li>
 		        <!-- Registration button -->
 		      </ul>
 		  </div>
 		  
           <c:if test="${not empty sessionScope.fullName}">
-            <p class="mb-0 text-white fredoka">Welcome back, <c:out value="${sessionScope.fullName}"/></p>
+            <p class="mb-0 text-white fredoka">Welcome back, <span class="fs-5"><c:out value="${sessionScope.fullName}"/></span></p>
+            <i class="bi bi-person-fill p-2 fs-5"></i>
           </c:if>
 		  
 		  </div><!-- /.container-fluid -->
