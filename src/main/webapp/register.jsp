@@ -25,10 +25,12 @@
 
   <!-- Stack vertically on mobile; arrange horizontally on desktop -->
   <div class="register-card mx-auto shadow-sm d-flex flex-column flex-md-row"
-       style="width: 100%; max-width: 900px; background: #fff; border-radius: 20px; overflow: hidden;">
+       style="width: 100%; max-width: 900px;
+       background-color:rgba(255,255,255,0.1); backdrop-filter:blur(50px);
+       border-radius: 20px; overflow: hidden;">
 
     <!-- Hidden on mobile, visible on desktop, takes up 35% width -->
-    <img src="images/register.jpg" class="d-none d-md-block" style="width: 35%; object-fit: cover;">
+    <img src="images/register.jpg" class="d-none d-md-block" style="width: 35%; object-fit: cover; border-radius:20px">
     
     <div class="card-body p-4 p-md-5 flex-grow-1">
       <h5 class="card-title fw-bold fs-3 fredoka">Register Table</h5>
@@ -62,7 +64,10 @@
           <input id="phone" name="phone" type="tel" class="form-control form-control-lg baloo shadow-sm" placeholder="Enter your phone number" maxlength="20" autocomplete="tel" required value="<c:out value='${param.phone}'/>">
         </div>
 
-        <button type="submit" class="btn btn-warning w-100 py-3 fw-bold text-white mb-4 fs-4 fredoka baloo shadow" style="background-color: #e65c00; border: none; border-radius: 10px;">Register</button>
+        <button type="submit" class="btn btn-warning w-100 py-3 fw-bold text-white mb-4 fs-4 fredoka baloo shadow"
+        style="background-color: #F77B34; border: none; border-radius: 10px;">
+        Register
+        </button>
         
         <div class="text-center">
           <span class="text-muted baloo">Already have an account?</span>

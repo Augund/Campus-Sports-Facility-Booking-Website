@@ -28,37 +28,38 @@
 		<!-- FQA -->
 		<div class="accordion accordion-flush rounded-3 overflow-hidden shadow-lg" 
 		id="accordionFlushExample" 
-		style="--bs-accordion-bg: transparent;--bs-accordion-border-color: #F8AD45;">
+		style="--bs-accordion-bg: transparent;--bs-accordion-border-color: transparent;">
 		  <div class="d-flex align-items-center justify-content-center mt-2">
 		    <img src="images/faq.png" style="height:4rem; width:auto;">
 		  </div>
+		  <div class="m-2">
 		  <div class="accordion-item mt-2">
 		    <h2 class="accordion-header">
-		      <button class="accordion-button collapsed fredoka fs-5 fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+		      <button class="accordion-button collapsed fredoka fs-5 fw-medium text-light" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
 		        1. What sports facilities can I book?
 		      </button>
 		    </h2>
 		    <div id="flush-collapseOne" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
-		      <div class="accordion-body">
+		      <div class="accordion-body text-light">
 		        <p class="ms-2">Our platform offers reservations for the following sports facilities:</p>
-		        <ol class="list-group list-group-numbered mt-2">
-		          <li class="list-group-item">
+		        <ol class="list-group list-group-numbered mt-2" style="--bs-list-group-border-color: #F8AD45;">
+		          <li class="list-group-item bg-transparent text-light">
 		            <strong>Badminton Court A &amp; B</strong> — Located at Demo Sports Hall, open 08:00–22:00, RM 10 per hour
 		          </li>
-		          <li class="list-group-item">
+		          <li class="list-group-item bg-transparent text-light">
 		            <strong>Basketball Court</strong> — Located at Demo Outdoor Courts, open 08:00–20:00, RM 20 per hour
 		          </li>
-		          <li class="list-group-item">
+		          <li class="list-group-item bg-transparent text-light">
 		            <strong>Tennis Court</strong> — Located at Demo Outdoor Courts, open 08:00–20:00, RM 15 per hour
 		          </li>
-		          <li class="list-group-item">
+		          <li class="list-group-item bg-transparent text-light">
 		            <strong>Futsal Court</strong> — Located at Demo Sports Field
 		          </li>
-		          <li class="list-group-item">
+		          <li class="list-group-item bg-transparent text-light">
 		            <strong>Swimming Pool</strong> — Located at Demo Aquatic Centre
-		            <span class="text-muted fst-italic">(Currently under maintenance)</span>
+		            <span class="text-white-50 fst-italic">(Currently under maintenance)</span>
 		          </li>
-		          <li class="list-group-item">
+		          <li class="list-group-item bg-transparent text-light">
 		            <strong>Gym</strong> — Located at Demo Fitness Centre
 		          </li>
 		        </ol>
@@ -68,11 +69,11 @@
 		  </div>
 		  <div class="accordion-item">
 		    <h2 class="accordion-header">
-		      <button class="accordion-button collapsed fredoka fs-5 fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+		      <button class="accordion-button collapsed fredoka fs-5 fw-medium text-light" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
 		        2. What is the booking process?
 		      </button>
 		    </h2>
-		    <div id="flush-collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+		    <div id="flush-collapseTwo" class="accordion-collapse collapse text-light" data-bs-parent="#accordionFlushExample">
 		      <div class="accordion-body">
 		        Yes, you may cancel your booking. Simply go to <strong>"My Bookings"</strong> and cancel before your scheduled start time — please check your booking confirmation for the latest cancellation deadline.
 		        If it’s past the self‑service cancellation time, please contact venue staff for assistance.
@@ -82,16 +83,17 @@
 		  </div>
 		  <div class="accordion-item">
 		    <h2 class="accordion-header">
-		      <button class="accordion-button collapsed fredoka fs-5 fw-medium" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+		      <button class="accordion-button collapsed fredoka fs-5 fw-medium text-light" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
 		        3. Is there any charge for booking a venue?
 		      </button>
 		    </h2>
-		    <div id="flush-collapseThree" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+		    <div id="flush-collapseThree" class="accordion-collapse collapse text-light" data-bs-parent="#accordionFlushExample">
 		      <div class="accordion-body">
 		        Prices vary by facility and are clearly displayed on each venue’s card and details page.
 		        Some facilities may be offered at no charge for students or staff — any applicable discount or free usage policy will be shown during the booking process.
 		      </div>
 		    </div>
+		  </div>
 		  </div>
 		</div>
 
@@ -102,7 +104,7 @@
   				<img src="images/contactUs.png" style="height:4rem; width:auto;">
 			</div>
 		  	
-			<ul class="list-group mt-2 m-2" style="--bs-list-group-border-color: #F8AD45;">
+			<ul class="list-group mt-2 m-2" style="--bs-list-group-border-color: transparent;">
 			  <li class="list-group-item bg-transparent text-light">
 			    <h5 class="text-start fredoka">General Hotline</h5>
 			    <p class="text-start">+603-1234 6767</p>

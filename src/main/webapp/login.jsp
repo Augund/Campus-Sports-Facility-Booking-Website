@@ -22,11 +22,13 @@
 <div class="d-flex justify-content-center align-items-center w-100 py-4 flex-grow-1 px-3" style="background-image:url('images/background/b3.png'); background-size:cover; background-position:center;">
 
   <!-- Stack vertically on mobile; arrange horizontally on desktop -->
-  <div class="register-card mx-auto d-flex flex-column flex-md-row"
-       style="width: 100%; max-width: 900px; background: #fff; border-radius: 20px; overflow: hidden;">
+  <div class="register-card mx-auto d-flex flex-column flex-md-row "
+       style="width: 100%; max-width: 900px;
+       background-color:rgba(255,255,255,0.1); backdrop-filter:blur(50px);
+       border-radius: 20px; overflow: hidden;">
 
     <!-- Hidden on mobile, visible on desktop, takes up 35% width -->
-    <img src="images/login.jpg" class="d-none d-md-block" style="width: 35%; object-fit: cover;">
+    <img src="images/login.jpg" class="d-none d-md-block" style="width: 35%; object-fit: cover; border-radius:20px;">
     
     <div class="card-body p-4 p-md-5 flex-grow-1 justify-content-center">
 		<div class="">
@@ -52,7 +54,10 @@
 	          <div class="invalid-feedback">This field is required</div>
 	        </div>
 	
-	        <button type="submit" class="btn btn-warning w-100 py-3 fw-bold text-white mb-4 baloo fs-4 shadow" style="background-color: #e65c00; border: none; border-radius: 10px;">Login</button>
+	        <button type="submit" class="btn btn-warning w-100 py-3 fw-bold text-white mb-4 baloo fs-4 shadow" 
+	        style="background-color: #F77B34; border: none; border-radius: 10px;">
+	        Login
+	        </button>
 	        
 	        <div class="text-center">
 	          <span class="text-muted baloo">Don't have an account?</span>
