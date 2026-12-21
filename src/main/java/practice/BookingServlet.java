@@ -22,6 +22,8 @@ import jakarta.servlet.http.HttpSession;
 
 @WebServlet({"/booking", "/booking-confirm", "/my-bookings", "/cancel-booking"})
 public final class BookingServlet extends HttpServlet {
+    private static final long serialVersionUID = 1L;
+
     private static final String FLASH_NOTICE = "bookingUserNotice";
     private static final String FLASH_ERROR = "bookingUserError";
 
