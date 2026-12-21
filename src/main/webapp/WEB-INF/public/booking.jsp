@@ -5,12 +5,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PlayOn - Facility Booking</title>
+<title>PlayOn-Booking</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
 <link rel="stylesheet" href="css/header.css">
 <link rel="stylesheet" href="css/background.css">
 <link rel="stylesheet" href="css/foot.css">
+<link rel="stylesheet" href="css/register-card.css">
 <link rel="stylesheet" href="css/font.css">
 <link rel="stylesheet" href="css/facilities-card.css">
 <style>
@@ -55,132 +56,162 @@
     }
 </style>
 </head>
-<body class="d-flex flex-column" style="min-height: 100vh; background-image: url('images/background/b0.png'); background-size: cover; background-position: center; background-attachment: fixed;">
+<body class="d-flex flex-column rounded-bottom-4" style="
+    min-height: 100vh;
+    background-image: url('images/background/b0.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;">
 <%@ include file="/WEB-INF/inc/header.jsp" %>
 
-<div class="container my-4 flex-grow-1">
-    <div class="bg-white bg-opacity-95 rounded-4 shadow-lg p-4 p-md-5">
-        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
-            <div>
-                <h2 class="display-6 fw-bolder mb-1 fredoka" style="color: #F77407;">Availability &amp; Booking</h2>
-                <p class="fredoka mb-0" style="color: #2073cd;">Live slot availability in campus time (UTC+08:00)</p>
-            </div>
-            <div class="d-flex gap-2">
-                <a href="${pageContext.request.contextPath}/Facilities" class="btn btn-outline-secondary rounded-pill px-4 baloo fw-bold">
-                    <i class="bi bi-arrow-left me-1"></i> Facilities
-                </a>
-                <a href="${pageContext.request.contextPath}/my-bookings" class="btn btn-outline-primary rounded-pill px-4 baloo fw-bold">
-                    <i class="bi bi-calendar-check me-1"></i> My Bookings
-                </a>
-            </div>
+<div class="rounded flex-grow-1" style="background-image:linear-gradient(to right,rgba(255,255,255,1),rgba(255,255,255,0)); margin:1rem;">
+    <!-- Page title & intro -->
+    <div class="ps-3 pt-2 d-flex flex-wrap justify-content-between align-items-end gap-3" style="margin:10px;">
+        <div>
+            <h5 class="display-6 fw-bolder mb-1 fredoka" style="color:#F77407;">Availability &amp; Booking</h5>
+            <p class="fredoka mb-0" style="color: #2073cd;">Live slot availability in campus time (UTC+08:00)</p>
         </div>
+        <div class="d-flex gap-2 pe-3 pb-1">
+            <a href="${pageContext.request.contextPath}/Facilities"
+               class="btn shadow-sm baloo bg-white bg-opacity-75 border border-white border-opacity-50 text-primary">
+                <i class="bi bi-arrow-left me-1"></i> Facilities
+            </a>
+            <a href="${pageContext.request.contextPath}/my-bookings"
+               class="btn shadow-sm baloo bg-white bg-opacity-75 border border-white border-opacity-50 text-primary">
+                <i class="bi bi-calendar-check me-1"></i> My Bookings
+            </a>
+        </div>
+    </div>
 
+    <div class="container py-4">
         <c:if test="${not empty bookingNotice}">
-            <div class="alert alert-success rounded-3" role="status">
+            <div class="alert alert-success border-0 shadow-sm baloo" style="border-radius:12px;" role="status">
                 <i class="bi bi-check-circle-fill me-2"></i><c:out value="${bookingNotice}"/>
             </div>
         </c:if>
         <c:if test="${not empty bookingError}">
-            <div class="alert alert-danger rounded-3" role="alert">
+            <div class="alert alert-danger border-0 shadow-sm baloo" style="border-radius:12px;" role="alert">
                 <i class="bi bi-exclamation-triangle-fill me-2"></i><c:out value="${bookingError}"/>
             </div>
         </c:if>
 
         <c:if test="${empty sessionScope.userId}">
-            <div class="alert alert-info d-flex flex-wrap justify-content-between align-items-center gap-2 rounded-3" role="status">
+            <div class="alert alert-info border-0 shadow-sm d-flex flex-wrap justify-content-between align-items-center gap-2 baloo"
+                 style="border-radius:12px;" role="status">
                 <span><i class="bi bi-info-circle-fill me-2"></i>You can browse live availability as a guest. Sign in to confirm a booking.</span>
-                <a href="${pageContext.request.contextPath}/login.jsp" class="btn btn-sm btn-primary rounded-pill px-3 fw-bold">Sign In</a>
+                <a href="${pageContext.request.contextPath}/login.jsp"
+                   class="btn btn-sm fw-bold text-white fredoka shadow-sm px-3"
+                   style="background-color: #F77B34; border: none; border-radius: 10px;">
+                    Sign In
+                </a>
             </div>
         </c:if>
 
-        <form action="${pageContext.request.contextPath}/booking" method="get"
-              class="row g-3 align-items-end p-3 bg-light rounded-4 mb-4 border"
-              onsubmit="return validateCheckForm()">
-            <div class="col-12 col-md-5">
-                <label for="facilitySelect" class="form-label fw-bold text-dark">Sports Facility</label>
-                <select name="facilityId" id="facilitySelect" class="form-select form-select-lg" required>
-                    <option value="">-- Select Facility --</option>
-                    <c:forEach var="facility" items="${publicFacilities}">
-                        <option value="${facility.id()}"
-                            ${not empty selectedFacility and selectedFacility.id() eq facility.id() ? 'selected' : ''}>
-                            <c:out value="${facility.name()}"/> (RM ${facility.rateText()}/hr)<c:if test="${facility.status() ne 'ACTIVE'}"> [${facility.status()}]</c:if>
-                        </option>
-                    </c:forEach>
-                </select>
+        <!-- Facility & date selector card -->
+        <div class="card border-0 shadow-sm mb-4" style="border-radius:12px; overflow:hidden;">
+            <div class="card-body p-4">
+                <form action="${pageContext.request.contextPath}/booking" method="get"
+                      class="row g-3 align-items-end"
+                      onsubmit="return validateCheckForm()">
+                    <div class="col-12 col-md-5">
+                        <label for="facilitySelect" class="form-label fw-bold fredoka text-dark">Sports Facility</label>
+                        <select name="facilityId" id="facilitySelect" class="form-select form-select-lg baloo shadow-sm" required>
+                            <option value="">-- Select Facility --</option>
+                            <c:forEach var="facility" items="${publicFacilities}">
+                                <option value="${facility.id()}"
+                                    ${not empty selectedFacility and selectedFacility.id() eq facility.id() ? 'selected' : ''}>
+                                    <c:out value="${facility.name()}"/> (RM ${facility.rateText()}/hr)<c:if test="${facility.status() ne 'ACTIVE'}"> [${facility.status()}]</c:if>
+                                </option>
+                            </c:forEach>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label for="dateInput" class="form-label fw-bold fredoka text-dark">Booking Date</label>
+                        <input type="date" name="date" id="dateInput" class="form-control form-control-lg baloo shadow-sm"
+                               min="${today}" data-today="${today}"
+                               value="${not empty selectedDate ? selectedDate : defaultDate}" required>
+                    </div>
+                    <div class="col-12 col-md-3">
+                        <button type="submit" class="btn btn-lg w-100 fw-bold text-white fredoka shadow"
+                                style="background-color: #2073cd; border: none; border-radius: 10px;">
+                            <i class="bi bi-search me-1"></i> Check Slots
+                        </button>
+                    </div>
+                </form>
             </div>
-            <div class="col-12 col-md-4">
-                <label for="dateInput" class="form-label fw-bold text-dark">Booking Date</label>
-                <input type="date" name="date" id="dateInput" class="form-control form-control-lg"
-                       min="${today}" data-today="${today}"
-                       value="${not empty selectedDate ? selectedDate : defaultDate}" required>
-            </div>
-            <div class="col-12 col-md-3">
-                <button type="submit" class="btn btn-lg w-100 fw-bold text-white"
-                        style="background-color: #2073cd; border-radius: 10px;">
-                    <i class="bi bi-search me-1"></i> Check Slots
-                </button>
-            </div>
-        </form>
+        </div>
 
         <c:if test="${not empty selectedFacility}">
-            <div class="row g-4 mb-4 align-items-center p-3 rounded-4 border bg-white shadow-sm">
-                <div class="col-12 col-md-3">
-                    <img src="${selectedFacility.imageFile()}" alt="" class="img-fluid rounded-3"
-                         style="height: 150px; width: 100%; object-fit: cover;"
-                         onerror="this.classList.add('d-none')">
-                </div>
-                <div class="col-12 col-md-9">
-                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-                        <h4 class="fw-bold mb-0 text-dark"><c:out value="${selectedFacility.name()}"/></h4>
-                        <c:choose>
-                            <c:when test="${selectedFacility.status() eq 'ACTIVE'}">
-                                <span class="badge rounded-pill text-bg-success">Active</span>
-                            </c:when>
-                            <c:otherwise>
-                                <span class="badge rounded-pill text-bg-warning"><c:out value="${selectedFacility.status()}"/></span>
-                            </c:otherwise>
-                        </c:choose>
-                    </div>
-                    <p class="text-muted mb-2">
-                        <i class="bi bi-geo-alt me-1"></i><c:out value="${selectedFacility.location()}"/>
-                        &nbsp;|&nbsp; <i class="bi bi-tag me-1"></i><c:out value="${selectedFacility.category()}"/>
-                        &nbsp;|&nbsp; <i class="bi bi-people me-1"></i>Capacity: ${selectedFacility.capacity()}
-                    </p>
-                    <div class="d-flex flex-wrap gap-4 small fw-semibold text-dark mb-2">
-                        <span><i class="bi bi-clock text-primary me-1"></i>Operating Hours: ${selectedFacility.opening()} - ${selectedFacility.closing()}</span>
-                        <span><i class="bi bi-cash-stack text-success me-1"></i>Rate: RM ${selectedFacility.rateText()} / hour</span>
-                        <span><i class="bi bi-calendar-event text-warning me-1"></i>Selected Date: <c:out value="${selectedDate}"/></span>
-                    </div>
-                    <details class="facility-details small">
-                        <summary class="text-primary user-select-none">Facility details &amp; rules</summary>
-                        <div class="pt-2 text-muted">
-                            <p class="mb-1"><c:out value="${selectedFacility.description()}"/></p>
-                            <p class="mb-0"><strong>Rules:</strong> <c:out value="${selectedFacility.rules()}"/></p>
+            <!-- Selected facility card -->
+            <div class="card border-0 shadow-sm mb-4" style="border-radius:12px; overflow:hidden;">
+                <div class="card-body p-4">
+                    <div class="row g-4 align-items-center">
+                        <div class="col-12 col-md-3">
+                            <img src="${selectedFacility.imageFile()}" alt="" class="img-fluid"
+                                 style="height: 150px; width: 100%; object-fit: cover; border-radius:12px;"
+                                 onerror="this.classList.add('d-none')">
                         </div>
-                    </details>
+                        <div class="col-12 col-md-9">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <h4 class="fw-bold mb-0 text-dark fredoka"><c:out value="${selectedFacility.name()}"/></h4>
+                                <c:choose>
+                                    <c:when test="${selectedFacility.status() eq 'ACTIVE'}">
+                                        <span class="badge rounded-pill text-bg-success baloo">Active</span>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <span class="badge rounded-pill text-bg-warning baloo"><c:out value="${selectedFacility.status()}"/></span>
+                                    </c:otherwise>
+                                </c:choose>
+                            </div>
+                            <p class="text-muted mb-2 baloo">
+                                <i class="bi bi-geo-alt me-1"></i><c:out value="${selectedFacility.location()}"/>
+                                &nbsp;|&nbsp; <i class="bi bi-tag me-1"></i><c:out value="${selectedFacility.category()}"/>
+                                &nbsp;|&nbsp; <i class="bi bi-people me-1"></i>Capacity: ${selectedFacility.capacity()}
+                            </p>
+                            <div class="d-flex flex-wrap gap-4 small fw-semibold text-dark mb-2 baloo">
+                                <span><i class="bi bi-clock text-primary me-1"></i>Operating Hours: ${selectedFacility.opening()} - ${selectedFacility.closing()}</span>
+                                <span><i class="bi bi-cash-stack text-success me-1"></i>Rate: RM ${selectedFacility.rateText()} / hour</span>
+                                <span><i class="bi bi-calendar-event text-warning me-1"></i>Selected Date: <c:out value="${selectedDate}"/></span>
+                            </div>
+                            <details class="facility-details small baloo">
+                                <summary class="text-primary user-select-none fredoka">Facility details &amp; rules</summary>
+                                <div class="pt-2 text-muted">
+                                    <p class="mb-1"><c:out value="${selectedFacility.description()}"/></p>
+                                    <p class="mb-0"><strong>Rules:</strong> <c:out value="${selectedFacility.rules()}"/></p>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <c:choose>
                 <c:when test="${selectedFacility.status() ne 'ACTIVE'}">
-                    <div class="alert alert-warning rounded-4 p-4 text-center">
-                        <i class="bi bi-tools fs-2 d-block mb-2"></i>
-                        <h5 class="fw-bold">Facility Currently Unavailable (<c:out value="${selectedFacility.status()}"/>)</h5>
-                        <p class="mb-0">New bookings are paused for this facility. Please choose another active facility.</p>
+                    <div class="card border-0 shadow-sm text-center" style="border-radius:12px; overflow:hidden;">
+                        <div class="card-body p-4 p-md-5">
+                            <i class="bi bi-tools fs-1 text-warning d-block mb-2"></i>
+                            <h5 class="fw-bold fredoka text-dark">Facility Currently Unavailable (<c:out value="${selectedFacility.status()}"/>)</h5>
+                            <p class="mb-0 text-muted baloo">New bookings are paused for this facility. Please choose another active facility.</p>
+                        </div>
                     </div>
                 </c:when>
                 <c:when test="${isPastDate}">
-                    <div class="alert alert-secondary rounded-4 p-4 text-center">
-                        <i class="bi bi-clock-history fs-2 d-block mb-2"></i>
-                        <h5 class="fw-bold">Date Has Passed</h5>
-                        <p class="mb-0">Please select today or a future date to view bookable time slots.</p>
+                    <div class="card border-0 shadow-sm text-center" style="border-radius:12px; overflow:hidden;">
+                        <div class="card-body p-4 p-md-5">
+                            <i class="bi bi-clock-history fs-1 text-secondary d-block mb-2"></i>
+                            <h5 class="fw-bold fredoka text-dark">Date Has Passed</h5>
+                            <p class="mb-0 text-muted baloo">Please select today or a future date to view bookable time slots.</p>
+                        </div>
                     </div>
                 </c:when>
                 <c:when test="${empty slots}">
-                    <div class="alert alert-info rounded-4 p-4 text-center">
-                        <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
-                        <h5 class="fw-bold">No Time Slots Published for <c:out value="${selectedDate}"/></h5>
-                        <p class="mb-0">Please pick another date (initial seeded slots cover the next 7 days starting tomorrow) or contact the administrator.</p>
+                    <div class="card border-0 shadow-sm text-center" style="border-radius:12px; overflow:hidden;">
+                        <div class="card-body p-4 p-md-5">
+                            <i class="bi bi-calendar-x fs-1 text-primary d-block mb-2"></i>
+                            <h5 class="fw-bold fredoka text-dark">No Time Slots Published for <c:out value="${selectedDate}"/></h5>
+                            <p class="mb-0 text-muted baloo">Please pick another date (initial seeded slots cover the next 7 days starting tomorrow) or contact the administrator.</p>
+                        </div>
                     </div>
                 </c:when>
                 <c:otherwise>
@@ -190,86 +221,101 @@
                         <input type="hidden" name="facilityId" value="${selectedFacility.id()}">
                         <input type="hidden" name="date" value="<c:out value='${selectedDate}'/>">
 
-                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-                            <h5 class="fw-bold mb-0 fredoka text-dark">1. Select Available Time Slot(s)</h5>
-                            <div class="d-flex flex-wrap gap-3 small">
-                                <span><span class="badge bg-success">&nbsp;</span> Available</span>
-                                <span><span class="badge" style="background-color: #F77407;">&nbsp;</span> Selected</span>
-                                <span><span class="badge bg-danger">&nbsp;</span> Booked</span>
-                                <span><span class="badge bg-secondary">&nbsp;</span> Blocked / Past / Closed</span>
+                        <!-- Time slots card -->
+                        <div class="card border-0 shadow-sm mb-4" style="border-radius:12px; overflow:hidden;">
+                            <div class="card-body p-4">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                                    <h5 class="fw-bold mb-0 fredoka text-dark">1. Select Available Time Slot(s)</h5>
+                                    <div class="d-flex flex-wrap gap-3 small baloo">
+                                        <span><span class="badge bg-success">&nbsp;</span> Available</span>
+                                        <span><span class="badge" style="background-color: #F77407;">&nbsp;</span> Selected</span>
+                                        <span><span class="badge bg-danger">&nbsp;</span> Booked</span>
+                                        <span><span class="badge bg-secondary">&nbsp;</span> Blocked / Past / Closed</span>
+                                    </div>
+                                </div>
+
+                                <div class="row g-3">
+                                    <c:forEach var="slot" items="${slots}">
+                                        <c:set var="slotCss" value="${slot.displayState() eq 'AVAILABLE' ? 'slot-available' : (slot.displayState() eq 'BOOKED' ? 'slot-booked' : 'slot-disabled')}"/>
+                                        <div class="col-6 col-md-4 col-lg-3">
+                                           <label class="slot-card d-block p-3 text-center baloo ${slotCss}" id="label_slot_${slot.id()}">
+    <input type="checkbox" name="slotIds" value="${slot.id()}"
+           class="visually-hidden slot-checkbox"
+           onchange="toggleSlotStyle(this, ${slot.id()})"
+           ${slot.bookable() ? '' : 'disabled'}>
+    <span class="d-block fw-bold">${slot.label()}</span>
+    <small>${slot.stateLabel()}</small>
+</label>
+
+                                        </div>
+                                    </c:forEach>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="row g-3 mb-4">
-                            <c:forEach var="slot" items="${slots}">
-                                <c:set var="slotCss" value="${slot.displayState() eq 'AVAILABLE' ? 'slot-available' : (slot.displayState() eq 'BOOKED' ? 'slot-booked' : 'slot-disabled')}"/>
-                                <div class="col-6 col-md-4 col-lg-3">
-                                    <label class="slot-card d-block p-3 text-center ${slotCss}" id="label_slot_${slot.id()}">
-                                        <input type="checkbox" name="slotIds" value="${slot.id()}"
-                                               class="visually-hidden slot-checkbox"
-                                               onchange="toggleSlotStyle(this, ${slot.id()})"
-                                               ${slot.bookable() ? '' : 'disabled'}>
-                                        <div class="fw-bold">${slot.label()}</div>
-                                        <small>${slot.stateLabel()}</small>
-                                    </label>
-                                </div>
-                            </c:forEach>
-                        </div>
-
-                                                <c:if test="${not empty equipments}">
-                            <h5 class="fw-bold mb-3 fredoka text-dark">2. Optional Equipment Rental (Per Order)</h5>
-                            <div class="row g-3 mb-4">
-                                <c:forEach var="equipment" items="${equipments}">
-                                    <div class="col-12 col-md-6 col-lg-4">
-                                        <div class="p-3 border rounded-3 bg-light d-flex justify-content-between align-items-center gap-2">
-                                            <div>
-                                                <div class="fw-bold text-dark"><c:out value="${equipment.name()}"/></div>
-                                                <div class="small text-muted">RM ${equipment.priceText()} / item</div>
-                                                <c:if test="${not empty equipment.description()}">
-                                                    <div class="small text-secondary"><c:out value="${equipment.description()}"/></div>
-                                                </c:if>
+                        <!-- Equipment rental card -->
+                        <c:if test="${not empty equipments}">
+                            <div class="card border-0 shadow-sm mb-4" style="border-radius:12px; overflow:hidden;">
+                                <div class="card-body p-4">
+                                    <h5 class="fw-bold mb-3 fredoka text-dark">2. Optional Equipment Rental (Per Order)</h5>
+                                    <div class="row g-3">
+                                        <c:forEach var="equipment" items="${equipments}">
+                                            <div class="col-12 col-md-6 col-lg-4">
+                                                <div class="p-3 border bg-light d-flex justify-content-between align-items-center gap-2"
+                                                     style="border-radius:12px;">
+                                                    <div>
+                                                        <div class="fw-bold text-dark fredoka"><c:out value="${equipment.name()}"/></div>
+                                                        <div class="small text-muted baloo">RM ${equipment.priceText()} / item</div>
+                                                        <c:if test="${not empty equipment.description()}">
+                                                            <div class="small text-secondary baloo"><c:out value="${equipment.description()}"/></div>
+                                                        </c:if>
+                                                    </div>
+                                                    <div style="width: 90px;">
+                                                        <input type="number" min="0" max="${maxEquipmentQty}" value="0"
+                                                               name="equipQty_${equipment.id()}"
+                                                               aria-label="Quantity for ${equipment.name()}"
+                                                               data-price="${equipment.rentalPrice()}"
+                                                               data-max="${maxEquipmentQty}"
+                                                               class="form-control text-center baloo shadow-sm equip-qty"
+                                                               onchange="recalculateTotal()" oninput="recalculateTotal()">
+                                                    </div>
+                                                </div>
                                             </div>
-                                            <div style="width: 90px;">
-                                                <input type="number" min="0" max="${maxEquipmentQty}" value="0"
-                                                       name="equipQty_${equipment.id()}"
-                                                       aria-label="Quantity for ${equipment.name()}"
-                                                       data-price="${equipment.rentalPrice()}"
-                                                       data-max="${maxEquipmentQty}"
-                                                       class="form-control text-center equip-qty"
-                                                       onchange="recalculateTotal()" oninput="recalculateTotal()">
-                                            </div>
-                                        </div>
+                                        </c:forEach>
                                     </div>
-                                </c:forEach>
+                                </div>
                             </div>
                         </c:if>
 
-                        <div class="p-4 rounded-4 bg-light border d-flex flex-wrap justify-content-between align-items-center gap-3">
-                            <div>
-                                <div class="text-muted small">
-                                    Slots: <strong id="slotCountDisplay">0</strong> (RM <span id="facilityFeeDisplay">0.00</span>)
-                                    &nbsp;|&nbsp; Equipment: RM <strong id="equipFeeDisplay">0.00</strong>
+                        <!-- Summary & confirm bar card -->
+                        <div class="card border-0 shadow-sm" style="border-radius:12px; overflow:hidden;">
+                            <div class="card-body p-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
+                                <div>
+                                    <div class="text-muted small baloo">
+                                        Slots: <strong id="slotCountDisplay">0</strong> (RM <span id="facilityFeeDisplay">0.00</span>)
+                                        &nbsp;|&nbsp; Equipment: RM <strong id="equipFeeDisplay">0.00</strong>
+                                    </div>
+                                    <h4 class="fw-bolder mb-0 mt-1 fredoka" style="color: #F77407;">
+                                        Total Fee: RM <span id="totalFeeDisplay">0.00</span>
+                                    </h4>
+                                    <input type="hidden" id="hourlyRateHidden" value="${selectedFacility.hourlyRate()}">
                                 </div>
-                                <h4 class="fw-bolder mb-0 mt-1" style="color: #F77407;">
-                                    Total Fee: RM <span id="totalFeeDisplay">0.00</span>
-                                </h4>
-                                <input type="hidden" id="hourlyRateHidden" value="${selectedFacility.hourlyRate()}">
+                                <c:choose>
+                                    <c:when test="${not empty sessionScope.userId}">
+                                        <button type="submit" class="btn btn-lg px-5 py-3 fw-bold text-white fs-5 fredoka baloo shadow"
+                                                style="background-color: #F77B34; border: none; border-radius: 10px;">
+                                            <i class="bi bi-check2-circle me-1"></i> Confirm Booking
+                                        </button>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <a href="${pageContext.request.contextPath}/login.jsp"
+                                           class="btn btn-lg px-5 py-3 fw-bold text-white fs-5 fredoka baloo shadow"
+                                           style="background-color: #2073cd; border: none; border-radius: 10px;">
+                                            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Book
+                                        </a>
+                                    </c:otherwise>
+                                </c:choose>
                             </div>
-                            <c:choose>
-                                <c:when test="${not empty sessionScope.userId}">
-                                    <button type="submit" class="btn btn-lg px-5 py-3 fw-bold text-white shadow"
-                                            style="background-color: #e65c00; border: none; border-radius: 12px;">
-                                        <i class="bi bi-check2-circle me-1"></i> Confirm Booking
-                                    </button>
-                                </c:when>
-                                <c:otherwise>
-                                    <a href="${pageContext.request.contextPath}/login.jsp"
-                                       class="btn btn-lg px-5 py-3 fw-bold text-white shadow"
-                                       style="background-color: #2073cd; border: none; border-radius: 12px;">
-                                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Book
-                                    </a>
-                                </c:otherwise>
-                            </c:choose>
                         </div>
                     </form>
                 </c:otherwise>
