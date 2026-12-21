@@ -23,10 +23,12 @@
 		          <a class="nav-link dropdown-toggle text-white" href="#" role="button" data-bs-toggle="dropdown">
 		            Book
 		          </a>
-		          <ul class="dropdown-menu shadow transparent-nav z-">
-		            <li><a class="dropdown-item" href="#">My Bookings</a></li>
-		          	<li><a class="dropdown-item" href="#">Booking Policies</a></li>
+		          <ul class="dropdown-menu shadow transparent-nav">
+		            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/booking">Book a Facility</a></li>
+		            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/my-bookings">My Bookings</a></li>
+		            <li><a class="dropdown-item" href="${pageContext.request.contextPath}/faq_Con">Booking Policies</a></li>
 		          </ul>
+
 		        </li>
 		       <!-- Registration button -->
 		          <li class="nav-item dropdown">
