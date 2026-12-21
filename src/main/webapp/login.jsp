@@ -15,11 +15,13 @@
 <link rel="stylesheet" href="css/register-card.css">
 <link rel="stylesheet" href="css/font.css">
 </head>
-<body class="d-flex flex-column" style="min-height:100vh; background-image: url('images/background/b0.png');">
+<body class="d-flex flex-column" 
+style="min-height:100vh; 
+background-image: url('images/background/b3.png'); background-size:cover; background-position:center;">
 <%@ include file="/WEB-INF/inc/header.jsp" %>
 	
 <!-- Login form -->
-<div class="d-flex justify-content-center align-items-center w-100 py-4 flex-grow-1 px-3" style="background-image:url('images/background/b3.png'); background-size:cover; background-position:center;">
+<div class="d-flex justify-content-center align-items-center w-100 py-4 flex-grow-1 px-3" style="background-image:; ">
 
   <!-- Stack vertically on mobile; arrange horizontally on desktop -->
   <div class="register-card mx-auto d-flex flex-column flex-md-row "

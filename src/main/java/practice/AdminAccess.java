@@ -16,7 +16,9 @@ import jakarta.servlet.http.HttpSession;
 
 @WebFilter(urlPatterns = {
     "/admin", "/admin/*", "/facilities-preview", "/facilities-preview/*", "/categories-preview",
-    "/login", "/login.jsp", "/register", "/register.jsp", "/logout"
+    "/login", "/login.jsp", "/Login",
+    "/register", "/register.jsp", "/Register",
+    "/logout"
 })
 public final class AdminAccess implements Filter {
     static final String TOKEN = "facilityFormToken";
