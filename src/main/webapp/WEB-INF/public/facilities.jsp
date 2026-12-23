@@ -57,7 +57,8 @@
 							<span><i class="bi bi-clock me-1"></i> ${facility.opening()} - ${facility.closing()}</span>
 							<span><strong>RM ${facility.rateText()}</strong> / hour</span>
 						</div>
-						<a href="#"
+						<a href="${pageContext.request.contextPath}/booking?facilityId=${facility.id()}"
+
 						   class="btn shadow-sm baloo align-self-end mt-auto
 						          bg-white bg-opacity-25
 						          border border-white border-opacity-50
