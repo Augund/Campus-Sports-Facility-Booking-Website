@@ -57,14 +57,17 @@
 							<span><i class="bi bi-clock me-1"></i> ${facility.opening()} - ${facility.closing()}</span>
 							<span><strong>RM ${facility.rateText()}</strong> / hour</span>
 						</div>
-						<a href="${pageContext.request.contextPath}/booking?facilityId=${facility.id()}"
-
-						   class="btn shadow-sm baloo align-self-end mt-auto
-						          bg-white bg-opacity-25
-						          border border-white border-opacity-50
-						          text-primary">
-						    Book Now
-						</a>
+                        <c:choose>
+                            <c:when test="${facility.status() eq 'ACTIVE'}">
+                                <a href="${pageContext.request.contextPath}/booking?facilityId=${facility.id()}"
+                                   class="btn shadow-sm baloo align-self-end mt-auto bg-white bg-opacity-25 border border-white border-opacity-50 text-primary">
+                                    Book Now
+                                </a>
+                            </c:when>
+                            <c:otherwise>
+                                <button type="button" class="btn btn-secondary align-self-end mt-auto" disabled>Under Maintenance</button>
+                            </c:otherwise>
+                        </c:choose>
 						<!-- Facility details (collapsible, fills the remaining width at the bottom) -->
 						<details class="facility-details w-100 mt-3 small">
 							<summary class="text-primary user-select-none">Facility details</summary>

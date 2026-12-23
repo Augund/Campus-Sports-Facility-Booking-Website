@@ -27,135 +27,47 @@
 <div class="content" style="flex:1 1 auto; display:flex; flex-direction:column; min-height:0;">
 	<!-- Carouse -->
 <div class="carousel-container">
-    <!-- 第1张：最左侧卡片 -->
-    <div class="card card-far-left">
-	    <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 m-2">
-	        <i class="bi bi-fire me-1"></i>Hot
-	    </span>
-        <img src="images/facilities/Gym.jpg" class="card-img">
-
-        <div class="card-content">
-            <h3>Gym</h3>
-            <p class="slide-intro">Brief intro</p>
-        
-        <!-- Star Rating -->
-        <!-- Boostrp and sustomization -->
-        <div class="d-flex align-items-center gap-2">
-	        	<div class="rating">
-			        <i class="bi bi-star-fill"></i>
-			        <i class="bi bi-star-fill"></i>
-			        <i class="bi bi-star-fill"></i>
-			        <i class="bi bi-star-fill"></i>
-			        <i class="bi bi-star-half"></i> 
-			        <span class="score text-muted">4.5</span>
-	    		</div>
-	    	<!-- Boostrp and sustomization -->
-	        	<a href="#" class="btn btn-info">Available</a>
-	        </div>
-    	<!-- Boostrp and sustomization -->
-    	
-        </div>
-    </div>
-
-    <!-- 第2张：左侧卡片 -->
-    <div class="card card-left">
-	    <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 m-2">
-	        <i class="bi bi-fire me-1"></i>Hot
-	    </span>
-        <img src="images/facilities/Badminton_Court_B.jpg" class="card-img">
-        <div class="card-content">
-            <h3>Badminton Court B</h3>
-            <p class="slide-intro">Brief introduction</p>
-        
-            <!-- Star Rating -->
-            <div class="d-flex align-items-center gap-2">
-                <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star"></i> <!-- 空心星 -->
-                    <span class="score text-muted">4.0</span>
+    <c:set var="positions" value="${['far-left','left','center','right','far-right']}"/>
+    <c:set var="ratings" value="${[4.5,4.0,5.0,3.5,4.5]}"/>
+    <c:set var="hasFeatured" value="${false}"/>
+    <c:forEach var="name" items="${['Gym','Badminton Court B','Swimming Pool','Tennis Court','Basketball Court']}" varStatus="card">
+        <c:set var="facility" value="${homeFacilities[name]}"/>
+        <c:if test="${not empty facility}">
+            <c:set var="hasFeatured" value="${true}"/>
+            <c:set var="active" value="${facility.status() eq 'ACTIVE'}"/>
+            <c:set var="rating" value="${ratings[card.index]}"/>
+            <div class="card card-${positions[card.index]}">
+                <span class="badge rounded-pill ${active ? 'text-bg-danger' : 'text-bg-warning'} position-absolute top-0 end-0 m-2">
+                    <i class="bi ${active ? 'bi-fire' : 'bi-tools'} me-1"></i>${active ? 'Hot' : 'Maintenance'}
+                </span>
+                <img src="<c:out value='${facility.imageFile()}'/>" class="card-img" alt="">
+                <div class="card-content">
+                    <h3><c:out value="${facility.name()}"/></h3>
+                    <p class="slide-intro">RM ${facility.rateText()} / hour</p>
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="rating">
+                            <c:forEach var="star" begin="1" end="5">
+                                <i class="bi bi-star${rating ge star ? '-fill' : (rating gt star - 1 ? '-half' : '')}"></i>
+                            </c:forEach>
+                            <span class="score text-muted">${rating}</span>
+                        </div>
+                        <c:choose>
+                            <c:when test="${active}">
+                                <a href="${pageContext.request.contextPath}/booking?facilityId=${facility.id()}"
+                                   class="btn btn-info">Available</a>
+                            </c:when>
+                            <c:otherwise>
+                                <button type="button" class="btn btn-secondary" disabled>Closed</button>
+                            </c:otherwise>
+                        </c:choose>
+                    </div>
                 </div>
-                <a href="#" class="btn btn-info">Available</a>
             </div>
-        </div>
-    </div>
-
-    <!-- 第3张：中间主卡片（最大） -->
-    <div class="card card-center">
-	    <span class="badge rounded-pill text-bg-warning position-absolute top-0 end-0 m-2">
-	        <i class="bi bi-fire me-1"></i>Maintenance
-	    </span>
-        <img src="images/facilities/Swimming_Pool.jpg" class="card-img">
-        <div class="card-content">
-            <h3>Swimming Pool</h3>
-            <p class="slide-intro">Brief introduction</p>
-            
-            <!-- Star Rating -->
-            <div class="d-flex align-items-center gap-2">
-                <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i> <!-- 全满星 -->
-                    <span class="score text-muted">5.0</span>
-                </div>
-                <a href="#" class="btn btn-info">Available</a>
-            </div>
-        </div>
-    </div>
-    
-    <!-- 第4张：右侧卡片 -->
-    <div class="card card-right">
-	    <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 m-2">
-	        <i class="bi bi-fire me-1"></i>Hot
-	    </span>
-        <img src="images/facilities/Tennis_Court.jpg" class="card-img">
-        <div class="card-content">
-            <h3>Tennis Court</h3>
-            <p class="slide-intro">Brief introduction</p>
-            
-            <!-- Star Rating -->
-            <div class="d-flex align-items-center gap-2">
-                <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-half"></i> <!-- 半星 -->
-                    <i class="bi bi-star"></i>      <!-- 空心星 -->
-                    <span class="score text-muted">3.5</span>
-                </div>
-                <a href="#" class="btn btn-info">Available</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- 第5张：最右侧卡片 -->
-    <div class="card card-far-right">
-	    <span class="badge rounded-pill text-bg-danger position-absolute top-0 end-0 m-2">
-	        <i class="bi bi-fire me-1"></i>Hot
-	    </span>
-        <img src="images/facilities/Basketball_Court.jpg" class="card-img">
-        <div class="card-content">
-            <h3>Basketball Court</h3>
-            <p class="slide-intro">Brief introduction</p>
-            
-            <!-- Star Rating -->
-            <div class="d-flex align-items-center gap-2">
-                <div class="rating">
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-fill"></i>
-                    <i class="bi bi-star-half"></i>
-                    <span class="score text-muted">4.5</span>
-                </div>
-                <a href="#" class="btn btn-info">Available</a>
-            </div>
-        </div>
-    </div>
+        </c:if>
+    </c:forEach>
+    <c:if test="${not hasFeatured}">
+        <a href="${pageContext.request.contextPath}/Facilities" class="btn btn-primary">View Facilities</a>
+    </c:if>
 </div>
 </div>
 
